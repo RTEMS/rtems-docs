@@ -93,4 +93,5 @@ expensive desktop or server machine.
 ```{toctree}
 gdb
 pretty-printing
+scrutiny
 ```
