@@ -102,6 +102,9 @@ dual-ported memory port related directives.
 {c:macro}`RTEMS_INVALID_ADDRESS`
 : The `id` parameter was [NULL](https://en.cppreference.com/w/c/types/NULL).
 
+{c:macro}`RTEMS_INVALID_SIZE`
+: The `length` parameter was zero.
+
 {c:macro}`RTEMS_INVALID_ADDRESS`
 : The `internal_start` parameter was not properly aligned.
 
