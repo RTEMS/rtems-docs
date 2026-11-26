@@ -49,6 +49,7 @@ partition/index
 region/index
 dual-ported-memory/index
 io/index
+memory/index
 kernel-character-io/index
 cache/index
 fatal-error/index
