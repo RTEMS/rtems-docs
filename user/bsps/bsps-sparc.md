@@ -41,6 +41,17 @@ The following default build configurations are provided:
 The BSP contains UART, timer, and interrupt controller drivers. Drivers for additional
 peripherals are available through the driver manager.
 
+This BSP also supports the Sirius systems from AAC Clyde Space, which are based
+on LEON3.
+The following default build configurations are provided:
+
+- sirius - For the [SIRIUS-OBC-LEON3FT](https://www.aac-clyde.space/what-we-do/space-products-components/command-data-handling/smallsat-sirius-obc).
+- sirius-sf - For the [SIRIUS-TCM-LEON3FT](https://www.aac-clyde.space/what-we-do/space-products-components/command-data-handling/sirius-tcm-leon3ft). Built with `-msoft-float`
+
+Support for the debug UART, clock, and interrupt controller is available for the
+Sirius systems. Drivers for additional peripherals are not currently available in
+RTEMS.
+
 (BSP_sparc_leon3_drv_mgr)=
 
 ### Driver Manager
