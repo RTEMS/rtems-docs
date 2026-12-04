@@ -699,9 +699,9 @@ table has to occur after the text memory has been allocated. Most instructions
 have relative offsets and the trampoline table is allocated at one end limiting
 the size of an object to half the maximum range.
 
-Trampolines support is available for the ARM and PowerPC architectures. The
-SPARC and Intel x86 architectures do not need trampolines and MIPS needs support
-added.
+Trampolines support is available for the ARM, PowerPC, and RISC-V architectures.
+The SPARC and Intel x86 architectures do not need trampolines and MIPS needs
+support added.
 
 ## Allocator
 
@@ -891,6 +891,7 @@ The following architectures are supported:
 > - MIPS
 > - Moxie
 > - PowerPC
+> - RISC-V
 > - SPARC
 
 ### AArch64
@@ -931,3 +932,18 @@ bsp_section_small_data_area_size = 65536;
 
 The maximum size of the small data region is 65536 bytes. It is recommended code
 built for loading uses the same settings for small base as the base image.
+
+### RISC-V
+
+The RISC-V relocation backend supports trampolines.
+
+On RV32 the trampoline implementation is two instructions making the overhead 8
+bytes for each trampoline. The performance overhead is two instructions.
+
+On RV64 the trampoline implementation is three instructions and a 32-bit target
+address making the overhead 16 bytes for each trampoline. The performance
+overhead is three instructions.
+
+Trampolines are used for ABI calls and RV64 tail calls, using `t1` (`x6`) or the
+`auipc` destination register as a temporary register. Plain jumps and
+conditional branches do not use trampolines.
