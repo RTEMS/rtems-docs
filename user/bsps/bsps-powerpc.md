@@ -125,10 +125,6 @@ QORIQ_TLB1_ENTRY_COUNT = 16
 You may have to adjust the linker command file according to your partition
 configuration.
 
-## ss555
-
-TODO.
-
 ## t32mppc
 
 TODO.
