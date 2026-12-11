@@ -22,7 +22,12 @@ functional. ACPI functionality is supported through ACPICA and used for SMP
 
 ### Build Configuration Options
 
-There are no BSP configuration options available at build time.
+`AMD64_CPU_COUNTER_SHIFT`
+: This will reduce the precision of the time stamp counter for the CPU counter
+  by shifting it the defined number of bits. That is only necessary to avoid an
+  overflow in the CPU counter. It should be as small as possible. Usually the
+  default `0` is a good choice but systems with a fast time stamp counter (above
+  4.295 GHz) might need a `1` here.
 
 ### Testing with QEMU
 
