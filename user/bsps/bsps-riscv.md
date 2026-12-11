@@ -115,6 +115,13 @@ upon boot (disabled by default).
 and can be 39, 48, or 57 for rv64. This option is used if `RISCV_USE_S_MODE`
 is enabled. The default value is 32 for rv32 and 39 for rv64.
 
+`RISCV_USE_TIME_CSR`
+: If set to true, then the CPU counter and the clock driver read the `time`
+CSR. Set it only if the processor executes a read of the `time` CSR without
+a trap and if all harts read the same value. If set to false, then in m-mode
+the CPU counter and the clock driver read the `mtime` register of the CLINT
+(true by default for the gr765 BSP and false by default for all other BSPs).
+
 ### Interrupt Controller
 
 Exactly one Core Local Interruptor (CLINT) and exactly one Platform-Level
@@ -124,7 +131,9 @@ interrupts supported by the BSP is defined by the
 
 ### Clock Driver
 
-The clock driver uses the CLINT timer if `RISCV_USE_S_MODE` is disabled.
+In m-mode, the clock driver uses the CLINT timer. It reads the time from the
+`mtime` register of the CLINT, or from the `time` CSR if `RISCV_USE_TIME_CSR`
+is enabled.
 In s-mode, it probes for and uses the `Sstc` extension if found, or falls
 back to using the supervisor binary interface (SBI) timer.
 
@@ -630,6 +639,12 @@ configuration INI file. The `waf` defaults can be used to inspect the values.
 `RISCV_MAXIMUM_EXTERNAL_INTERRUPTS`
 : The maximum number of external interrupts supported by the BSP (64 by
 default).
+
+`RISCV_USE_TIME_CSR`
+: If set to true, then the CPU counter and the clock driver read the `time`
+CSR instead of the `mtime` register of the CLINT (true by default for the
+gr765 BSP and false by default for all other BSPs). See the description of
+the generic riscv BSP for the conditions.
 
 ## griscv
 
