@@ -17,6 +17,7 @@ developers.
 ```{toctree}
 linker
 symbols
+audit
 exeinfo
 bsp-builder
 tester
